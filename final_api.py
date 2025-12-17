@@ -29,19 +29,21 @@ def init_ocr():
     global ocr_engine
     if ocr_engine is None:
         print("Initializing Tesseract OCR...")
-        # Configure Tesseract path if needed
-        pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
-        ocr_engine = True  # Just a flag that OCR is initialized
-        print("✅ OCR ready")
+        # Tesseract should be in PATH in container
+        try:
+            pytesseract.get_tesseract_version()
+            print("✅ OCR ready")
+            ocr_engine = True
+        except Exception as e:
+            print(f"❌ Tesseract not found: {e}")
+            ocr_engine = False
     return ocr_engine
 
 
 def pdf_to_images(pdf_path: str, dpi: int = 500):
     """Convert PDF to images using Poppler."""
-    poppler_path = r"C:\poppler-25.12.0\Library\bin"  # Your exact path
-    
     print(f"📄 Converting PDF to images (DPI={dpi})...")
-    images = convert_from_path(pdf_path, dpi=dpi, poppler_path=poppler_path)
+    images = convert_from_path(pdf_path, dpi=dpi)
     print(f"✅ Converted to {len(images)} images")
     return images
 

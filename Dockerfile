@@ -1,5 +1,5 @@
 # Dockerfile for Insurance Policy OCR Extractor
-FROM python:3.9-slim
+FROM python:3.9-slim-bullseye
 
 # Set working directory
 WORKDIR /app
@@ -11,8 +11,9 @@ RUN apt-get update && apt-get install -y \
     libxext6 \
     libxrender-dev \
     libgomp1 \
-    libgthread-2.0-0 \
     poppler-utils \
+    tesseract-ocr \
+    libgl1-mesa-glx \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies
@@ -33,4 +34,4 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 
 # Default command
-CMD ["python", "main.py", "--help"]
+CMD ["python", "final_api.py"]
